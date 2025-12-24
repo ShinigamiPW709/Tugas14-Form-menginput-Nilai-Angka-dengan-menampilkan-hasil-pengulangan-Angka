@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form Input Nilai</title>
+  </head>
+  <body>
+    <h1>Form Input Nilai Angka</h1>
+
+    <form id="formNilai">
+      <label for="nilai">Masukkan Nilai Angka (0-100):</label><br />
+      <input
+        type="number"
+        id="nilai"
+        name="nilai"
+        min="0"
+        max="100"
+        required
+      /><br /><br />
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <div id="hasil"></div>
+
+    <script>
+      document
+        .getElementById("formNilai")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const nilai = parseInt(document.getElementById("nilai").value);
+          const hasilDiv = document.getElementById("hasil");
+
+          let output = "<h2>Hasil Perulangan:</h2>";
+
+          for (let i = 1; i <= nilai; i++) {
+            let hasil = "";
+
+            if (i % 15 === 0) {
+              hasil = "WEB";
+            } else if (i % 5 === 0) {
+              hasil = "Unindra";
+            } else if (i % 3 === 0) {
+              hasil = "TI";
+            } else {
+              hasil = i;
+            }
+
+            output += "<p>" + i + " = " + hasil + "</p>";
+          }
+
+          hasilDiv.innerHTML = output;
+        });
+    </script>
+  </body>
+</html>
